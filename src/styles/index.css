@@ -43,13 +43,19 @@ html, body {
 
 body { min-height: 100vh; font-size: 13px; line-height: 1.45; }
 
-#root { width: 100%; height: 100vh; }
+/* dvh follows the phone's visible area as the browser toolbar shows and hides. */
+#root { width: 100%; height: 100vh; height: 100dvh; }
 
 ::selection { background: var(--color-accent); color: #000; }
 
 *:focus-visible { outline: 1px solid var(--color-accent); outline-offset: 2px; }
 
 input, select, textarea, button { font: inherit; }
+
+/* Phones zoom the page into any field under 16px when it's tapped. */
+@media (max-width: 639px) {
+  input, select, textarea { font-size: 16px; }
+}
 
 /* Native date and number inputs follow the dark scheme; hide number spinners. */
 input[type="number"]::-webkit-inner-spin-button,

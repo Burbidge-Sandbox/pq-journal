@@ -64,7 +64,7 @@ export function AccountBalances({ stats, config, fx, onManageCashFlow, onOpenSet
 
   return (
     <Section title="Account balances" actions={actions} hideActionsInExport>
-      <div className="overflow-x-auto">
+      <div className="relative overflow-x-auto">
         <table className="w-full min-w-[560px]">
           <thead>
             <tr>

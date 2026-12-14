@@ -37,7 +37,7 @@ export function MonthlyReturns({ monthly, yearly, bench, best, worst, today }: P
   return (
     <div>
       <SubHeading>Monthly returns</SubHeading>
-      <div className="overflow-x-auto">
+      <div className="relative overflow-x-auto">
         <table className="w-full border-separate border-spacing-x-px border-spacing-y-0">
           <thead>
             <tr className="text-fg-3">

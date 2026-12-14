@@ -59,7 +59,8 @@ export function ShareModeToggle() {
       <span aria-hidden className={`relative w-6 h-3 border ${shareMode ? 'border-accent' : 'border-rule-2'}`}>
         <span className={`absolute top-[2px] size-1.5 ${shareMode ? 'right-[2px] bg-accent' : 'left-[2px] bg-fg-3'}`} />
       </span>
-      Share mode
+      <span className="sm:hidden">Share</span>
+      <span className="hidden sm:inline">Share mode</span>
     </button>
   );
 }

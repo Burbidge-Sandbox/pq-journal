@@ -98,7 +98,7 @@ export function PropFirms({ prop }: Props) {
       </StatRow>
 
       {byFirm.length > 0 && (
-        <div className="mt-6 overflow-x-auto">
+        <div className="mt-6 relative overflow-x-auto">
           <table className="w-full min-w-[640px]">
             <thead>
               <tr>

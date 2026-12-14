@@ -205,7 +205,7 @@ export function SettingsPage({ config, trades, payouts, notice, onSave, onDelete
         title="Accounts"
         description="The exchanges and brokers you trade on, stocks included. They appear in the trade form, filters, breakdown and account balances, in this order."
       >
-        <div className={cx('overflow-x-auto', shareMode && SHARE_BLUR)}>
+        <div className={cx('relative overflow-x-auto', shareMode && SHARE_BLUR)}>
           <table className="w-full min-w-[640px]">
             <thead>
               <tr>
