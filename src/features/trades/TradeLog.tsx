@@ -101,7 +101,7 @@ export function TradeLog({ trades, config, capitalAt, filter, onFilterChange, on
         {nActive > 0 && <TextButton onClick={() => onFilterChange({})} className="text-accent hover:text-accent-hover">Clear all</TextButton>}
       </div>
 
-      <div className="relative overflow-x-auto">
+      <div className="relative overflow-x-auto pin-first">
         <table className="w-full">
           <thead>
             <tr>

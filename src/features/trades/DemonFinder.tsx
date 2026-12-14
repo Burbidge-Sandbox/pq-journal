@@ -26,7 +26,7 @@ export function DemonFinder({ demons, onSetCount, onReset }: Props) {
       }
       actions={<TextButton onClick={onReset} disabled={!anyCount}>Reset all</TextButton>}
     >
-      <div className="relative overflow-x-auto">
+      <div className="relative overflow-x-auto pin-first">
         <table className="w-full min-w-[560px]">
           <thead>
             <tr>

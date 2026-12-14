@@ -41,7 +41,7 @@ export function Breakdown({ trades, config, filter, onFilterChange }: Props) {
       description={<>Click a row to filter the trade log.{dim === 'demon' && ' A trade with several demons counts in each row.'}</>}
       actions={<Segmented label="Group by" options={DIMENSIONS} value={dim} onChange={setDim} />}
     >
-      <div className="relative overflow-x-auto">
+      <div className="relative overflow-x-auto pin-first">
         <table className="w-full min-w-[640px]">
           <thead>
             <tr>

@@ -67,6 +67,20 @@ input[type="number"] { -moz-appearance: textfield; }
 ::-webkit-scrollbar-thumb { background: #2a2a2a; }
 ::-webkit-scrollbar-thumb:hover { background: #3a3a3a; }
 
+/* Wide tables scroll sideways on smaller screens; the first column stays put
+   so each row keeps its label. Rows with their own background repeat it here. */
+@media (max-width: 1023px) {
+  .pin-first :is(th, td):first-child:not([colspan]) {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: var(--color-bg);
+    box-shadow: inset -1px 0 var(--color-rule);
+  }
+  .pin-first tr.bg-raise > :first-child,
+  .pin-first tr.hover\:bg-raise:hover > :first-child { background: var(--color-raise); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
 }
