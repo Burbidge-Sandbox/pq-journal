@@ -233,6 +233,13 @@ also sign out every device, change `AUTH_SECRET` at the same time.
 
 Signing in keeps you signed in on that browser for 30 days.
 
+**Too many wrong passwords lock the sign-in.** Five wrong tries from one
+network lock it for 15 minutes, doubling on each repeat up to 24 hours. Twenty
+wrong tries in an hour from anywhere lock every sign-in for an hour. Browsers
+already signed in stay signed in. To clear a lockout early, open your Supabase
+project, go to **Table Editor > user_settings**, and delete the `auth-lockout`
+row.
+
 The local setups have no password.
 
 ## Troubleshooting
