@@ -230,6 +230,8 @@ export interface UseTradeJournalResult {
   /** Permanently delete an account with all its trades and cash flow. Irreversible. */
   deleteAccountPermanently: (id: Account) => Promise<number>;
   refresh: () => Promise<void>;
+  /** Re-read the saved config (the Hyperliquid sync can add its account on the server). */
+  reloadConfig: () => Promise<void>;
   scalpsForDay: (account: Account, date: string) => number;
 }
 
@@ -456,6 +458,14 @@ export function useTradeJournal(): UseTradeJournalResult {
     return deleted;
   }, []);
 
+  const reloadConfig = useCallback(async () => {
+    const cloudCfg = await getCloudSetting<JournalConfig>(CONFIG_CLOUD_KEY).catch(() => null);
+    if (!cloudCfg) return;
+    const merged = mergeConfig(cloudCfg);
+    saveLocalConfig(merged);
+    setConfig(merged);
+  }, []);
+
   // ── Derived stats ──────────────────────────────────────────────────────────
 
   const dailyPnL = useMemo(() => {
@@ -573,6 +583,6 @@ export function useTradeJournal(): UseTradeJournalResult {
     addTrade, editTrade, removeTrade, undoRemoveTrade, updateConfig,
     addPayout, removePayout, restorePayout,
     setDemonCount, resetDemons, restoreDemons, deleteAccountPermanently,
-    refresh, scalpsForDay,
+    refresh, reloadConfig, scalpsForDay,
   };
 }

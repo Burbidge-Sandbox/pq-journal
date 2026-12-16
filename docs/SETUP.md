@@ -129,6 +129,52 @@ walks you through these, and disappears when you're done:
    review fill in from there.
 3. **Local setups only:** download a backup.
 
+## Hyperliquid import and public page
+
+Synced setup only. Both need
+[`supabase/migrations/2026-12-15-hyperliquid-import.sql`](../supabase/migrations/2026-12-15-hyperliquid-import.sql)
+run once in the Supabase SQL editor (new databases get the same columns from
+`schema.sql`; running the migration as well is harmless).
+
+### Hyperliquid import
+
+Add these in Vercel > Settings > Environment Variables, then redeploy:
+
+| Name | Value |
+| --- | --- |
+| `HL_WALLET` | The wallet address to import. Server-side only: it never reaches the browser, an API response, the public page, an image or a CSV. |
+| `HL_DEFAULT_RISK_USD` | Risk per trade when no stop order is found. Default `100`. |
+| `HL_START_DATE` | Fills before this date (America/Denver) are ignored. Default `2026-12-15`. |
+| `HL_START_BALANCE` | Starting balance of the `hyperliquid` account the first sync creates. Default `9999.80`. |
+
+**Journal > Sync Hyperliquid** imports new fills, and the journal also syncs by
+itself when you open it signed in (at most every 5 minutes). Each round trip on
+a coin becomes one trade: it opens when the position leaves 0 and closes when
+it returns to 0. A flip closes one trade and opens the next.
+
+- **P&L** is the exchange's closed P&L minus every fee (also in Fees). Funding
+  is written in Notes as `[HL funding] ...` and is not in P&L.
+- **Entry and exit** are size-weighted averages. **Date** is the close date in
+  Denver. An open trade shows as a partial close until it's flat, then the
+  same row is updated.
+- **Risk** comes from a reduce-only stop order that was there at entry (within
+  a minute of the first fill): |entry − stop| × largest position size. With no
+  stop it's `HL_DEFAULT_RISK_USD`. **Result** is BE under 0.1R.
+- Setup, emotion and demons are left for you. A re-sync never changes setup,
+  emotion, demons, followed rules, chart, account, or your text in Notes, and
+  never changes risk, stop or type once you've edited them.
+- Trade type defaults to scalp when held under 24 hours, swing otherwise.
+
+### Public page
+
+Set `PUBLIC_PAGE=true` (and optionally `PQ_PUBLIC_DISPLAY_NAME`, the header
+name) and redeploy. `/p` then shows the `hyperliquid` account read-only:
+returns, drawdown, win rate, profit factor, expectancy, monthly returns and a
+trade log with date, asset, side, R and setup. Never dollar amounts, balances,
+deposits, risk, fees, prices, notes, emotions, demons, charts or the wallet.
+**Setup > Public page** shows whether it's live and can hide it without a
+redeploy. Responses are cached for 5 minutes.
+
 ## S&P 500 benchmark
 
 Performance compares your returns with BTC and the S&P 500. Both work out of

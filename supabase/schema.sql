@@ -28,11 +28,16 @@ create table if not exists trades (
   chart_url      text,
   emotion        text,
   fees_usd       numeric,
+  -- Hyperliquid import (supabase/migrations/2026-12-15-hyperliquid-import.sql)
+  source         text default 'manual',     -- 'manual' | 'hyperliquid'
+  hl_key         text,                      -- coin + first fill tid; unique
+  hl_auto        jsonb,                     -- importer's last risk/stop/type, to spot hand edits
   created_at     timestamptz default now(),
   updated_at     timestamptz default now()
 );
 
 create index if not exists trades_user_date on trades (user_id, trade_date desc);
+create unique index if not exists trades_hl_key on trades (hl_key);
 
 -- Settings (accounts, payouts, demons, prop firms) -------------------------
 create table if not exists user_settings (

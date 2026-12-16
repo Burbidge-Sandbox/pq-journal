@@ -2,6 +2,10 @@
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/p", "destination": "/index.html" },
+    { "source": "/public", "destination": "/index.html" }
+  ],
   "headers": [
     {
       "source": "/(.*)",

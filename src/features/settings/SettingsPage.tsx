@@ -8,6 +8,7 @@ import { cx } from '@/ui/classes';
 import { Row } from '@/features/settings/Row';
 import { BenchmarkRow } from '@/features/settings/BenchmarkRow';
 import { BackupRow } from '@/features/backup/BackupRow';
+import { PublicPageRow } from '@/features/settings/PublicPageRow';
 import { LOCAL_MODE } from '@/lib/mode';
 import { GetStarted } from '@/features/onboarding/GetStarted';
 
@@ -327,6 +328,7 @@ export function SettingsPage({ config, trades, payouts, notice, onSave, onDelete
       </Row>
 
       <BenchmarkRow />
+      {!LOCAL_MODE && <PublicPageRow />}
       <BackupRow />
 
       <p className="pt-6 text-[12px] text-fg-3">

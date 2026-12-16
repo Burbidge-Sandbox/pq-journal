@@ -20,6 +20,7 @@ const ALLOWED_KEYS = new Set([
   'journal-payouts',
   'journal-demons',
   'journal-prop',
+  'journal-public',  // { enabled } for the public page (api/public.ts)
 ]);
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {

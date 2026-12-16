@@ -26,6 +26,9 @@ import { JOURNAL_NAME_KEY } from '@/features/settings/journalName';
 import { ShareModeToggle } from '@/features/share-mode/ShareModeProvider';
 import { PrimaryButton, Section } from '@/ui/primitives';
 import { cx } from '@/ui/classes';
+import { LOCAL_MODE } from '@/lib/mode';
+import { useHyperliquidSync } from '@/features/hyperliquid/useHyperliquidSync';
+import { SyncHyperliquidButton } from '@/features/hyperliquid/SyncHyperliquidButton';
 
 // Page order: overview first (performance), then accounts and prop firms, then
 // the journal itself (demons, breakdown, calendar, individual trades).
@@ -56,6 +59,11 @@ export function JournalPage() {
   const [filter, setFilter] = useState<TradeFilter>({});
   const undo = useUndoToast();
   const { shareMode } = useShareMode();
+  // Hyperliquid import: synced mode only (it needs the server). Auto-syncs once the journal has loaded.
+  const hl = useHyperliquidSync(!LOCAL_MODE && !journal.loading, async (c) => {
+    if (c.accountCreated) await journal.reloadConfig();
+    await journal.refresh();
+  });
 
   const active = activeAccounts(journal.config);
   const journalName = journal.config.name;
@@ -251,7 +259,7 @@ export function JournalPage() {
 
             <Breakdown trades={journal.trades} config={journal.config} filter={filter} onFilterChange={setFilter} />
 
-              <Section title="Journal">
+              <Section title="Journal" actions={LOCAL_MODE ? undefined : <SyncHyperliquidButton hl={hl} />}>
                 <div className="grid grid-cols-1 lg:grid-cols-[minmax(320px,380px)_1fr] gap-10 items-start">
                   <TradeCalendar
                     dailyPnL={journal.dailyPnL}
