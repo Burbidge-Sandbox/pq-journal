@@ -175,6 +175,27 @@ deposits, risk, fees, prices, notes, emotions, demons, charts or the wallet.
 **Setup > Public page** shows whether it's live and can hide it without a
 redeploy. Responses are cached for 5 minutes.
 
+Vercel won't store a variable whose name starts with `PUBLIC_` as **Secret**:
+add `PUBLIC_PAGE` as **Config**. It's only an on/off switch.
+
+### Background sync
+
+Without this, trades import only when you open the journal. To import on a
+schedule, so `/p` stays current on its own:
+
+1. Make a random secret (copies it to your clipboard without printing it):
+   `openssl rand -hex 32 | tr -d '\n' | pbcopy`
+2. In Vercel, add `CRON_SECRET` with that value (Secret) and redeploy. This
+   switches on `/api/cron-sync` and Vercel's daily run (`vercel.json`, 14:00 UTC).
+3. Every 15 minutes (optional): in your GitHub fork, **Settings > Secrets and
+   variables > Actions**, add secret `CRON_SECRET` (same value) and variable
+   `SYNC_URL` (your site, e.g. `https://my-journal.vercel.app`). Then open the
+   **Actions** tab and enable workflows; forks start with them off.
+
+Each run skips if anything synced in the last 5 minutes. The workflow log shows
+only the HTTP status. GitHub pauses scheduled workflows after 60 days without a
+commit; the daily Vercel run keeps going regardless.
+
 ## S&P 500 benchmark
 
 Performance compares your returns with BTC and the S&P 500. Both work out of

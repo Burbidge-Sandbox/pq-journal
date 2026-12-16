@@ -1,0 +1,38 @@
+# Background Hyperliquid sync: calls the deployed /api/cron-sync every 15 minutes
+# so trades import (and the public page updates) without opening the journal.
+#
+# Setup (docs/SETUP.md, "Background sync"):
+#   - repo variable SYNC_URL = your site, e.g. https://my-journal.vercel.app
+#   - repo secret CRON_SECRET = the same value as CRON_SECRET in Vercel
+# Without both, this job does nothing. Logs print only the HTTP status.
+name: Hyperliquid sync
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: hl-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Sync
+        env:
+          SYNC_URL: ${{ vars.SYNC_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          if [ -z "$SYNC_URL" ] || [ -z "$CRON_SECRET" ]; then
+            echo "SYNC_URL or CRON_SECRET not set; skipping."
+            exit 0
+          fi
+          status=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 90 -X POST \
+            -H "Authorization: Bearer $CRON_SECRET" "${SYNC_URL%/}/api/cron-sync")
+          echo "HTTP $status"
+          [ "$status" = "200" ]
